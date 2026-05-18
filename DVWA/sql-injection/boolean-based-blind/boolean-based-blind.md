@@ -1,7 +1,9 @@
 Lab: Boolean-Based Blind SQL Injection on DVWA
 
 **Description:**
-This lab covers exploiting a Boolean-Based Blind SQL injection vulnerability in the User ID input field of Damn Vulnerable Web Application (DVWA). Since database errors are handled gracefully and not displayed on the screen, we can only infer whether the query returned true or false based on how the application's UI responds. By asking the database a series of yes/no questions, we can completely map the database schema and exfiltrate credentials.
+This lab covers exploiting a Boolean-Based Blind SQL injection vulnerability in the User ID input field of Damn Vulnerable Web Application (DVWA) at the **Low Security** level. Since database errors are handled gracefully and not displayed on the screen, we can only infer whether the query returned true or false based on how the application's UI responds. By asking the database a series of yes/no questions, we can completely map the database schema and exfiltrate credentials.
+
+**Security Level:** Low
 
 **Tools Used:**
 - **BurpSuite** - For intercepting, analyzing HTTP requests, and automating character extraction via Burp Intruder.
