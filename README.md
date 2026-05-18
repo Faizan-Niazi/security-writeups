@@ -35,7 +35,7 @@ Decimated these labs for study and practice.
 *   📁 [listing-database-contents-oracle.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/sql-injection/union-attacks/04-listing-database-contents-oracle/listing-database-contents-oracle.md) — *Oracle-specific data-dictionary mapping utilizing the mandatory FROM dual syntax. Oracle didn't stand a chance.*
 
 #### 3. Bypass Attacks
-*   📁 [bypass-via-xml-encoding.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/bypass-via-xml-encoding/bypass-via-xml-encoding.md) — *Obfuscating SQL payloads into HTML entities inside XML parameters to bypass signature-based WAFs. The WAF was literally sleeping on the job.*
+*   📁 [bypass-via-xml-encoding.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/sql-injection/bypass-via-xml-encoding/bypass-via-xml-encoding.md) — *Obfuscating SQL payloads into HTML entities inside XML parameters to bypass signature-based WAFs. The WAF was literally sleeping on the job.*
 
 ---
 
