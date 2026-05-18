@@ -1,6 +1,6 @@
 # 🌶️ SQLi Payload Cheat Sheet: DBs Folded fr fr
 
-Welcome to the ultimate cheat sheet of payloads that are built different. These are the exact bypasses and exfiltration strings I used to cook the labs. Copy-paste these when you need to make a WAF cry.
+A quick-reference cheat sheet of the exact SQL injection payloads, conditional statements, and XML bypasses I documented while solving these labs. Safe to use for quick reference during testing and learning!
 
 ---
 

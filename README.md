@@ -1,27 +1,27 @@
 # 💀 security-writeups: built different fr fr
 
-A sleek, aesthetic, dark-mode-friendly portfolio showcasing how I cook databases, decimate WAFs, and leak sensitive credentials. No cap, just straight shell-dropping and data-exfiltrating rizz. 
+Welcome! This is a clean, aesthetic, dark-mode-friendly portfolio showcasing how I solve SQL injections and check if WAFs are sleeping. Honestly just out here studying, learning, and documenting the journey. No cap, just straight database-cooking.
 
 ---
 
-## 🕶️ Who is Faizan? (The Lore)
+## 🕶️ Who is FK-NIAZIII? (The Student Lore)
 
-I'm Faizan, a security researcher and pentester who is simply **built different**. While others are out there asking "is it safe?", I'm out here sending payloads that make the database fold instantly. 
+I'm **Muhammad Faizan Khan (FK-NIAZIII)**, currently a **4th-semester student at Air University Islamabad**. 
 
-*   **Vibe:** Locked in 24/7.
-*   **Hobby:** Cooking WAFs for breakfast.
-*   **Mantra:** *"Let him cook."*
+*   **Vibe:** Locked in and studying cybersecurity.
+*   **Goal:** Understand backend security, learn how databases fold, and occasionally catch a WAF lacking.
+*   **Mantra:** *Let us study and let the database cook.*
 
 ---
 
 ## 🛠️ The Cooking Lab (What's Inside)
 
 ### 💥 Damn Vulnerable Web App (DVWA)
-Where it all started. Pure boolean-based blind exploitation where the server tried to stay silent but got extracted character-by-character anyway.
+Pure boolean-based blind exploitation where the server tried to stay silent but got extracted character-by-character anyway.
 *   📁 [boolean-based-blind.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/DVWA/sql-injection/boolean-based-blind/boolean-based-blind.md) — *Extracting credentials with a custom Cluster Bomb attack in Burp Suite. The password hashes got caught lacking.*
 
 ### 🛡️ PortSwigger Academy SQL Injection Labs
-The holy grail of SQLi labs. Absolutely decimated them.
+Decimated these labs for study and practice.
 
 #### 1. Blind SQL Attacks (The Inferential Rizz)
 *   📁 [conditional-responses.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/sql-injection/blind-sql-attacks/01-conditional-responses/conditional-responses.md) — *Making the DB say "Welcome back" to leak the admin password. Very demure, very mindful.*
@@ -35,9 +35,9 @@ The holy grail of SQLi labs. Absolutely decimated them.
 *   📁 [listing-database-contents-oracle.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/sql-injection/union-attacks/04-listing-database-contents-oracle/listing-database-contents-oracle.md) — *Oracle-specific data-dictionary mapping utilizing the mandatory FROM dual syntax. Oracle didn't stand a chance.*
 
 #### 3. Bypass Attacks
-*   📁 [bypass-via-xml-encoding.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/sql-injection/bypass-via-xml-encoding/bypass-via-xml-encoding.md) — *Obfuscating SQL payloads into HTML entities inside XML parameters to bypass signature-based WAFs. The WAF was literally sleeping on the job.*
+*   📁 [bypass-via-xml-encoding.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/bypass-via-xml-encoding/bypass-via-xml-encoding.md) — *Obfuscating SQL payloads into HTML entities inside XML parameters to bypass signature-based WAFs. The WAF was literally sleeping on the job.*
 
 ---
 
 ## 🌶️ Elite Shortcuts
-*   Want to skip the talking and get straight to the cheat codes? Check out the [Elite SQLi Payload Cheat Sheet](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/cheatsheets/payloads-cheat-sheet.md) to make database admins cry.
+*   Want to skip the talking and get straight to the cheat codes? Check out the [Elite SQLi Payload Cheat Sheet](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/cheatsheets/payloads-cheat-sheet.md) to see how database tables fold.
