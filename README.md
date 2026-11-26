@@ -37,6 +37,10 @@ Decimated these labs for study and practice.
 #### 3. Bypass Attacks
 *   📁 [bypass-via-xml-encoding.md](file:///c:/Users/FAIZAN%20NIAZI/Desktop/Repositories/security-writeups/PortSwigger/sql-injection/bypass-via-xml-encoding/bypass-via-xml-encoding.md) — *Obfuscating SQL payloads into HTML entities inside XML parameters to bypass signature-based WAFs. The WAF was literally sleeping on the job.*
 
+### 🟩 HackTheBox (HTB)
+Web challenges and boxes solved along the way.
+*   📁 [guild.md](./HackTheBox/web/guild/guild.md) — *Chaining filtered SSTI (admin email leak), predictable unsalted SHA-256 reset tokens (account takeover), and unfiltered EXIF `Artist` tag SSTI for RCE.*
+
 ---
 
 ## 🌶️ Elite Shortcuts
