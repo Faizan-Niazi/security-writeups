@@ -1,91 +1,64 @@
-# Challenge: Guild (HackTheBox)
+# HTB: Guild (Web)
 
-**Platform:** HackTheBox (HTB)  
-**Category:** Web  
-**Vulnerabilities:** Filtered SSTI (Information Disclosure), Weak/Predictable Password Reset Token (Account Takeover), Unfiltered EXIF SSTI (RCE)
+**Goal:** Get `admin` access and read `flag.txt` using 3 simple bugs chained together.
 
-**Description:**
-Guild is a Flask web challenge where users register, upload an image at `/verification` to wait for approval by the Guild Master (`admin`), and can customize/share their profile. By chaining three vulnerabilities in `views.py` — a filtered Server-Side Template Injection (SSTI) in the profile bio, a predictable unsalted SHA-256 password reset token, and an unfiltered SSTI via the image EXIF `Artist` metadata tag during admin verification — we can take over the `admin` account and achieve Remote Code Execution (RCE) to read `flag.txt`.
-
-**Tools Used:**
-- **Browser / Burp Suite** — For interacting with endpoints and inspecting HTTP requests/responses.
-- **exiftool** — For injecting the SSTI payload into the image's EXIF `Artist` tag.
-- **sha256sum** — For computing the predictable password reset token locally.
+**Tools:** Browser / Burp Suite, `exiftool`, `sha256sum`
 
 ---
 
-### Step 1: Initial Enumeration & Verification Flow
-
-Uploading an image (`png`, `jpg`, or `jpeg`) at `/verification` creates a `Verification` database record with `verified=0` (`views.py`) and returns the message:
-
-```text
-Welcome to the Guild ! However, please wait until our Guild Master verifies you. Thank you for waiting
-```
-
-Only the `admin` user has access to `/admin` and can approve submissions via `POST /verify`. However, accessing `/profile` does **not** check `verified == 1` — having any `Verification` row (even unverified) is sufficient.
+## Quick Overview
+1. Upload any image at `/verification` to unlock `/profile`.
+2. Use SSTI in `/profile` bio to leak `admin`'s email.
+3. Reset `admin`'s password using a predictable SHA-256 link.
+4. Upload an image with an SSTI payload in its EXIF `Artist` tag and click **Verify** as `admin` to get RCE & the flag.
 
 ---
 
-### Step 2: Filtered SSTI in `/profile` and `/user/<link>` (Admin Email Disclosure)
+### Step 1: Unlock `/profile`
+1. Register an account and log in.
+2. Go to `/verification` and upload any normal `.jpg` or `.png` image.
+3. You'll see a message saying *"please wait until our Guild Master verifies you"*.
+4. Even though you're not verified yet, `/profile` is now unlocked.
 
-In `/user/<link>` (`views.py`), the user's `bio` is formatted directly into `shareprofile.html` and passed to `render_template_string` with the SQLAlchemy `User` model exposed in the template context:
+---
 
-```python
-return render_template_string(temp % bio, User=User, Email=email, username=query1.username)
-```
+### Step 2: Leak `admin` Email (SSTI in Bio)
+The `/user/<link>` page renders your `bio` with Jinja2. It blocks RCE keywords (`__`, `class`, `os`, `[`, `]`), **but allows `{{ }}` and `User`**.
 
-Before rendering, `checkInput(bio)` blocks common RCE keywords and characters (`__`, `class`, `os`, `config`, `[`, `]`, etc.). However, it **does not** block `{{`, `}}`, `.`, or `User`.
-
-1. Upload any valid `png`, `jpg`, or `jpeg` image at `/verification` so a `Verification` record exists for your account.
-2. Navigate to `/profile` and set your **bio** to query the `admin` user's email from the database:
+1. Go to `/profile` and set your **bio** to:
    ```jinja2
    {{ User.query.filter_by(username="admin").first().email }}
    ```
-3. Visit `/getlink` to register your share link in `Validlinks`.
-4. Open `/user/<your_username>`.
+2. Visit `/getlink` to generate your share link.
+3. Open `/user/<your_username>`.
 
-**Result:** The template evaluates the Jinja2 expression and leaks `admin`'s randomly generated email address (`<hex>@master.guild`).
+**Result:** The page prints `admin`'s email (e.g. `<hex>@master.guild`).
 
 ---
 
-### Step 3: Predictable Password Reset Token in `/forgetpassword` (Admin Account Takeover)
+### Step 3: Take Over `admin` Account
+`/forgetpassword` creates the reset token by just hashing the email with SHA-256 (no random token or salt):
 
-In `/forgetpassword` (`views.py`), the password reset token is generated solely by taking the unsalted SHA-256 hash of the user's email address:
-
-```python
-reset_url = str(hashlib.sha256(email.encode()).hexdigest())
-```
-
-Because there is no secret salt or random token involved, knowing `admin`'s email allows us to compute the exact reset link locally.
-
-1. Submit `admin`'s leaked email (`<hex>@master.guild`) to `POST /forgetpassword`.
-2. Compute the SHA-256 hash of the email locally:
+1. Submit `admin`'s leaked email on `/forgetpassword`.
+2. Generate the same reset hash locally:
    ```bash
    echo -n "<admin_email>" | sha256sum
    ```
-3. Navigate to `/changepasswd/<sha256_hash>` and set a new password for the `admin` account.
+3. Visit `/changepasswd/<sha256_hash>` and set a new password.
 4. Log in as `admin` at `/login`.
 
-**Result:** Full `admin` account takeover, granting access to `/admin` and the `POST /verify` functionality.
+**Result:** You are now `admin` and can access `/admin`.
 
 ---
 
-### Step 4: Unfiltered SSTI via EXIF `Artist` Tag in `/verify` (RCE -> Flag)
+### Step 4: Get RCE & Flag (EXIF `Artist` Tag)
+When `admin` clicks **Verify** (`POST /verify`), the server reads the image's EXIF `Artist` tag and renders it with Jinja2 **without any filter**.
 
-When `admin` clicks **Verify** on a pending submission (`POST /verify` in `views.py`), the server parses the uploaded image's EXIF metadata and passes the `Artist` tag directly to `render_template_string` **without running `checkInput`**:
-
-```python
-if "Artist" in exif_table.keys():
-    sec_code = exif_table["Artist"]
-    ...
-    return render_template_string("Verified! {}".format(sec_code))
-```
-
-1. Embed a Jinja2 SSTI RCE payload into the `Artist` EXIF tag of a JPG image:
+1. Add the payload to a JPG image's `Artist` tag:
    ```bash
    exiftool -Artist='{{ cycler.__init__.__globals__.os.popen("cat flag.txt").read() }}' image.jpg
    ```
-2. Upload the crafted `image.jpg` at `/verification` (register and use a second account if the first account is already pending or verified).
-3. Log in as `admin`, go to `/admin`, and click **Verify** on the new submission.
+2. Register a second account (if your first account is already used) and upload `image.jpg` at `/verification`.
+3. Log back in as `admin`, go to `/admin`, and click **Verify** on that image.
 
-**Result:** The server renders `"Verified! {}".format(sec_code)` through Jinja2, executing `cat flag.txt` and returning the flag in the HTTP response.
+**Result:** The response prints `Verified! <flag>`.
